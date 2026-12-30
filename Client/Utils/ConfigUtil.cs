@@ -1,11 +1,11 @@
 ﻿using HardcoreRules.Configuration;
 using HardcoreRules.Helpers;
-using Newtonsoft.Json;
-using SPT.Common.Http;
+using System.Runtime.Serialization.Json;
+using System.Text;
+using SPTushonka.Common.Http;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace HardcoreRules.Utils
@@ -45,7 +45,7 @@ namespace HardcoreRules.Utils
             string routeName = SharedRouterHelpers.GetRoutePath("GetConfig");
 
             string json = RequestHandler.GetJson(routeName);
-            ModConfig? response = JsonConvert.DeserializeObject<ModConfig>(json);
+            ModConfig? response = Deserialize<ModConfig>(json);
             if (response == null)
             {
                 throw new InvalidOperationException("Could not retrieve mod configuration from the server");
@@ -59,13 +59,18 @@ namespace HardcoreRules.Utils
             string routeName = SharedRouterHelpers.GetRoutePath("ToggleHardcoreRules");
 
             string json = RequestHandler.GetJson(routeName);
-            bool? response = JsonConvert.DeserializeObject<bool>(json);
-            if (response == null)
+            if (!bool.TryParse(json, out bool response))
             {
                 throw new InvalidOperationException("Could not receive response from server to determine if a hardcore profile is being used");
             }
 
-            return response.Value;
+            return response;
+        }
+
+        private static T? Deserialize<T>(string json) where T : class
+        {
+            using MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(json));
+            return (T?)new DataContractJsonSerializer(typeof(T)).ReadObject(stream);
         }
     }
 }

@@ -4,6 +4,8 @@ namespace HardcoreRules.Utils
 {
     internal class LoggingUtil
     {
+        public static LoggingUtil Instance { get; set; } = null!;
+
         private BepInEx.Logging.ManualLogSource _logger;
 
         public LoggingUtil(BepInEx.Logging.ManualLogSource logger)

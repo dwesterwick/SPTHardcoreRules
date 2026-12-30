@@ -1,25 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using EFT;
+﻿using EFT;
 using EFT.InventoryLogic;
+using Il2CppInterop.Runtime.Injection;
 
 namespace HardcoreRules.Models
 {
-    internal class SecureContainerRestrictionError : InventoryError
+    public class SecureContainerRestrictionError : InventoryError
     {
-        public Item Item { get; private set; }
+        private readonly Item _item = null!;
 
-        public SecureContainerRestrictionError(Item item)
+        // Required for classes that are added to IL2CPP
+        public SecureContainerRestrictionError(IntPtr pointer) : base(pointer)
         {
-            Item = item;
+
+        }
+
+        public SecureContainerRestrictionError(Item item) : base(ClassInjector.DerivedConstructorPointer<SecureContainerRestrictionError>())
+        {
+            ClassInjector.DerivedConstructorBody(this);
+            ClassInjector.InvokeBaseConstructor<InventoryError>(this);
+
+            _item = item;
         }
 
         public override string ToString()
         {
-            return $"Cannot place {Item.LocalizedName()} into your secure container per Hardcore Rules";
+            return $"Cannot place {_item?.LocalizedName()} into your secure container per Hardcore Rules";
         }
 
         public override string GetLocalizedDescription() => ToString();

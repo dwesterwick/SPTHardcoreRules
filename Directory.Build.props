@@ -3,11 +3,14 @@
 		<GenerateAssemblyInfo>true</GenerateAssemblyInfo>
 		<AssemblyTitle>HardcoreRules</AssemblyTitle>
 		<Authors>DanW</Authors>
-		<Version>3.1.0</Version>
-		<SPTVersion>~4.1.0</SPTVersion>
+		<Version>3.2.0</Version>
+		<SPTVersion>~5.0.0</SPTVersion>
 		<SPTGUID>com.danw.hardcorerules</SPTGUID>
 		<GithubRepoPath>https://github.com/dwesterwick/SPTHardcoreRules</GithubRepoPath>
 		<RelativePathToRootSPTInstall>../../</RelativePathToRootSPTInstall>
-		<SPTServerDebugPath>D:\SPT\Escape from Tarkov Single Player\Source\Server\SPTarkov.Server\bin\Debug\net10.0</SPTServerDebugPath>
+		<SPTPackageVersion>5.0.1</SPTPackageVersion>
+		<!-- Root folder of an SPT install. The tests read game data from it, and -p:DeployToSpt=true copies the build into it -->
+		<SPTInstallPath Condition="'$(SPTInstallPath)' == ''">$(SPT_INSTALL_PATH)</SPTInstallPath>
+		<DeployToSpt Condition="'$(DeployToSpt)' == ''">false</DeployToSpt>
 	</PropertyGroup>
 </Project>

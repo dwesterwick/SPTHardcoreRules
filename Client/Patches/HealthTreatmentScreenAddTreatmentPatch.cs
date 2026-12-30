@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using EFT.UI;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace HardcoreRules.Patches
 {
@@ -13,14 +13,14 @@ namespace HardcoreRules.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(HealthTreatmentServiceView).GetMethod(nameof(HealthTreatmentServiceView.AddTreatment), BindingFlags.Public | BindingFlags.Instance);
+            return typeof(HealthTreatmentServiceView).GetMethod(nameof(HealthTreatmentServiceView.AddTreatment), BindingFlags.Public | BindingFlags.Instance)!;
         }
 
         [PatchPrefix]
-        protected static bool PatchPrefix(HealthTreatmentServiceView __instance, ref bool ____nothingToHeal)
+        protected static bool PatchPrefix(HealthTreatmentServiceView __instance)
         {
             __instance.RecalculateCost();
-            ____nothingToHeal = false;
+            __instance._nothingToHeal = false;
 
             return false;
         }

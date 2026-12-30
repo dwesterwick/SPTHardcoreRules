@@ -1,6 +1,5 @@
 ﻿using HardcoreRules.Services.Internal;
 using HardcoreRules.Utils;
-using SPTarkov.Common.Extensions;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Models.Eft.Common.Tables;
@@ -15,6 +14,7 @@ namespace HardcoreRules.Services
 
         private const string ZERO_TO_HERO_PROFILE_NAME = "SPT Zero to hero";
         private const string HARDCORE_PROFILE_DESCRIPTION_LOCALE_KEY = "launcher-profile_hardcoreplaythrough";
+        private const string KNIFE_SLOT_ID = "Scabbard";
         private const string FALLBACK_LOCALE = "en";
         private const bool LAUNCHER_USES_NEW_TRANSLATIONS = false;
 
@@ -47,8 +47,8 @@ namespace HardcoreRules.Services
                 throw new InvalidOperationException($"Could not create clone of {profileTemplateToClone} profile template");
             }
 
-            hardcoreProfileTemplate.Bear.Character.Inventory.Items.PopLast();
-            hardcoreProfileTemplate.Usec!.Character!.Inventory!.Items!.PopLast();
+            hardcoreProfileTemplate.Bear.Character.Inventory.Items.RemoveAll(item => item.SlotId == KNIFE_SLOT_ID);
+            hardcoreProfileTemplate.Usec!.Character!.Inventory!.Items!.RemoveAll(item => item.SlotId == KNIFE_SLOT_ID);
 
             hardcoreProfileTemplate.DescriptionLocaleKey = GetProfileDescription();
 

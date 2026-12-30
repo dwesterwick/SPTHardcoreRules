@@ -26,15 +26,29 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="SPTarkov.Common" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.DI" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.Server.Core" Version="4.1.0" />
+    <PackageReference Include="SPTushonka.Common" Version="$(SPTPackageVersion)" />
+    <PackageReference Include="SPTushonka.DI" Version="$(SPTPackageVersion)" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="$(SPTPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="HardcoreRules-Tests" />
+  </ItemGroup>
+
+  <!-- The release package contains both halves of the mod, so the client has to be built first -->
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <ProjectReference Include="..\Client\HardcoreRules-Client.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
   <Import Project="..\Shared\HardcoreRules-Shared.projitems" Label="Shared" />
 
-  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
-    <Exec Command="powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -File &quot;$(ProjectDir)CopyFilesAfterBuild.ps1&quot; -modName &quot;$(AssemblyTitle)&quot; -configuration &quot;$(Configuration)&quot; -debugPath &quot;$(SPTServerDebugPath)&quot; -relPathToSptInstall &quot;$(RelativePathToRootSPTInstall)&quot;&#xD;&#xA;powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -File &quot;$(ProjectDir)..\Shared\CreatePackageAfterBuild.ps1&quot; -modName &quot;$(AssemblyTitle)&quot; -modVersion &quot;$(Version)&quot; -configuration &quot;$(Configuration)&quot;" />
+  <Target Name="DeployServer" AfterTargets="PostBuildEvent" Condition="'$(DeployToSpt)' == 'true'">
+    <Error Condition="!Exists('$(SPTInstallPath)')" Text="DeployToSpt needs SPTInstallPath (or the SPT_INSTALL_PATH environment variable) to point at an SPT install" />
+    <Exec Command="powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -File &quot;$(ProjectDir)CopyFilesAfterBuild.ps1&quot; -modName &quot;$(AssemblyTitle)&quot; -configuration &quot;$(Configuration)&quot; -sptInstallPath &quot;$(SPTInstallPath)&quot;" />
+  </Target>
+
+  <Target Name="CreatePackage" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Release'">
+    <Exec Command="powershell.exe -ExecutionPolicy Bypass -NoProfile -NonInteractive -File &quot;$(ProjectDir)..\Shared\CreatePackageAfterBuild.ps1&quot; -modName &quot;$(AssemblyTitle)&quot; -modVersion &quot;$(Version)&quot; -configuration &quot;$(Configuration)&quot;" />
   </Target>
 
   <Target Name="PreBuild" BeforeTargets="PreBuildEvent">

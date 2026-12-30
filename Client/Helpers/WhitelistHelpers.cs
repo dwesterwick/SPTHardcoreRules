@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Comfort.Common;
 using EFT;
 using EFT.InventoryLogic;
 using HardcoreRules.Models;
 using HardcoreRules.Utils;
+using Il2CppInterop.Runtime.InteropTypes;
 
 namespace HardcoreRules.Helpers
 {
@@ -31,6 +31,13 @@ namespace HardcoreRules.Helpers
             }
 
             InventoryController? inventoryController = container.GetInventoryController();
+
+            // A Fika host also handles the inventories of other players and bots, and their own game applies these rules
+            if (CurrentRaidSettings.IsInRaid && !inventoryController.IsLocalPlayer())
+            {
+                return true;
+            }
+
             if ((inventoryController != null) && item.AreAllContainedItemsWhitelisted(inventoryController))
             {
                 return true;
@@ -41,13 +48,19 @@ namespace HardcoreRules.Helpers
 
         public static InventoryController? GetInventoryController(this EFT.InventoryLogic.IContainer container)
         {
-            InventoryController? inventoryController = container.ParentItem.Owner as InventoryController;
+            InventoryController? inventoryController = (container.ParentItem.Owner as Il2CppObjectBase)?.TryCast<InventoryController>();
             if (inventoryController == null)
             {
-                Singleton<LoggingUtil>.Instance.LogWarning("Could not retrieve InventoryController for " + container.ParentItem.LocalizedName());
+                LoggingUtil.Instance.LogWarning("Could not retrieve InventoryController for " + container.ParentItem.LocalizedName());
             }
 
             return inventoryController;
+        }
+
+        private static bool IsLocalPlayer(this InventoryController? inventoryController)
+        {
+            InventoryController? localController = CurrentRaidSettings.LocalInventoryController;
+            return (inventoryController != null) && (localController != null) && (inventoryController.Pointer == localController.Pointer);
         }
 
         public static bool IsExamined(this Item item, InventoryController inventoryController)

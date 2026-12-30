@@ -23,12 +23,12 @@ namespace HardcoreRules.Server
         private const string ID_ITEM_SHATUNS_KEY = "664d3db6db5dea2bad286955";
 
         private const string ID_TRADER_MECHANIC = "5a7c2eca46aef81a7ca2145d";
-        private const string ID_OFFER_MECHANIC_TOOLSET = "686e34386c2a18ed6b0e9c3c";
-        private const string ID_OFFER_MECHANIC_MULTITOOL = "686e342e6c2a18ed6b0e983a";
+        private const string ID_OFFER_MECHANIC_TOOLSET = "6b09ba05deec90b71400a09b";
+        private const string ID_OFFER_MECHANIC_MULTITOOL = "6b09b9fddeec90b714009dc9";
 
         private const string ID_TRADER_REF = "6617beeaa9cfa777ca915b7c";
-        private const string ID_OFFER_REF_ARMOR_REPAIR_KIT = "68a58a62b20845b9d00bbf4b";
-        private const string ID_OFFER_REF_SHATUNS_KEY = "68a58a60b20845b9d00bbe30";
+        private const string ID_OFFER_REF_ARMOR_REPAIR_KIT = "6abb73909b94b75cb8054779";
+        private const string ID_OFFER_REF_SHATUNS_KEY = "6b09ba6bdeec90b71400c562";
 
         private ISptLogger<HardcoreRules_Server> _logger;
         private LoggingUtil _loggingUtil; 

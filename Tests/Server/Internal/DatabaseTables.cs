@@ -25,6 +25,10 @@ public sealed record DatabaseTables
 
     public required GlobalTable Globals { get; init; }
 
+    public required SeasonTable Season { get; init; }
+
+    public required ShopTable Shop { get; init; }
+
     public required ServerTable Server { get; init; }
 
     public required SettingsTable Settings { get; init; }

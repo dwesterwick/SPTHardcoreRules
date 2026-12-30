@@ -52,7 +52,7 @@ public class DI
 
         var serviceProvider = services.BuildServiceProvider();
         var dbImporter = serviceProvider.GetRequiredService<DatabaseImporter>();
-        var tables = dbImporter.LoadDatabaseAsync(false).GetAwaiter().GetResult();
+        var tables = dbImporter.LoadDatabaseAsync().GetAwaiter().GetResult();
 
         return tables is null ? throw new InvalidOperationException("Tables aren't loaded lol") : tables;
     }
@@ -65,7 +65,10 @@ public class DI
         }
 
         var mockLogger = new MockLogger<DI>();
-        var configuration = ConfigLoader.Initialize(mockLogger).GetAwaiter().GetResult();
+        var configuration = ConfigLoader.Initialize(true, mockLogger).GetAwaiter().GetResult();
+
+        // Seasonal events would otherwise change the game data depending on the date the tests run
+        ((SeasonalEventConfig)configuration[typeof(SeasonalEventConfig)]).EnableSeasonalEventDetection = false;
 
         var services = new ServiceCollection();
         services.AddSingleton(mockLogger);
@@ -84,6 +87,8 @@ public class DI
         services.AddSingleton(db.Templates);
         services.AddSingleton(db.Traders);
         services.AddSingleton(db.Globals);
+        services.AddSingleton(db.Season);
+        services.AddSingleton(db.Shop);
         services.AddSingleton(db.Server);
         services.AddSingleton(db.Settings);
 

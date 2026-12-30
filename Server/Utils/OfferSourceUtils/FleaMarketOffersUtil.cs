@@ -28,6 +28,9 @@ namespace HardcoreRules.Utils.OfferSourceUtils
         private RagfairOfferService _ragfairOfferService;
         private RagfairController _ragfairController;
 
+        // With Fika, several players can search the flea market at the same time
+        private readonly Lock _refreshLock = new();
+
         private IEnumerable<Trader> _tradersWithOffersNotIncludingFence => _tradersTable.Values
                 .NotIncludingFence()
                 .WithOffers();
@@ -62,11 +65,14 @@ namespace HardcoreRules.Utils.OfferSourceUtils
         public void EnableFleaMarket() => FleaMarket.Enable();
         public void RefreshFleaMarketOffers()
         {
-            FleaMarket.Refresh();
-
-            if (ToggleHardcoreRulesService.HardcoreRulesEnabled)
+            lock (_refreshLock)
             {
-                RemoveBannedFleaMarketOffers();
+                FleaMarket.Refresh();
+
+                if (ToggleHardcoreRulesService.HardcoreRulesEnabled)
+                {
+                    RemoveBannedFleaMarketOffers();
+                }
             }
         }
 

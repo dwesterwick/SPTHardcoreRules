@@ -4,7 +4,7 @@ using EFT.InventoryLogic;
 using EFT.Repairing;
 using EFT.Trading;
 using EFT.UI;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,11 +18,11 @@ namespace HardcoreRules.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(BaseItemContextInteractions).GetMethod(nameof(BaseItemContextInteractions.IsInteractive), BindingFlags.Public | BindingFlags.Instance);
+            return typeof(BaseItemContextInteractions).GetMethod(nameof(BaseItemContextInteractions.IsInteractive), BindingFlags.Public | BindingFlags.Instance)!;
         }
 
         [PatchPostfix]
-        protected static void PatchPostfix(ref IResult __result, EItemInfoButton button, ItemUiContext ___ItemUiContext, Item ___Item)
+        protected static void PatchPostfix(ref IResult __result, EItemInfoButton button, BaseItemContextInteractions __instance)
         {
             // No need to continue if the option is already disabled
             if (!__result.Succeed)
@@ -32,7 +32,7 @@ namespace HardcoreRules.Patches
 
             //LoggingController.LogInfo("Item: " + ___item_0.LocalizedName());
 
-            if ((button == EItemInfoButton.Repair) && !isRepairAllowed(___Item, ___ItemUiContext.Session))
+            if ((button == EItemInfoButton.Repair) && !isRepairAllowed(__instance.Item, __instance.ItemUiContext.Session))
             {
                 __result = new FailedResult("Could not find a suitable repair kit");
             }
@@ -64,10 +64,10 @@ namespace HardcoreRules.Patches
         {
             if (item.GetItemComponent<ArmorHolderComponent>() != null)
             {
-                return (IRepairStrategy)Activator.CreateInstance(typeof(ArmorRepairStrategy), item, repairController);
+                return new ArmorRepairStrategy(item, repairController);
             }
 
-            return (IRepairStrategy)Activator.CreateInstance(typeof(DefaultRepairStrategy), item, repairController);
+            return new DefaultRepairStrategy(item, repairController);
         }
     }
 }

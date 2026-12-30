@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using EFT.UI;
 using EFT.UI.Matchmaker;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using TMPro;
 using UnityEngine;
 
@@ -16,18 +16,18 @@ namespace HardcoreRules.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(MatchMakerSideSelectionScreen).GetMethod(nameof(MatchMakerSideSelectionScreen.Update), BindingFlags.Public | BindingFlags.Instance);
+            return typeof(MatchMakerSideSelectionScreen).GetMethod(nameof(MatchMakerSideSelectionScreen.Update), BindingFlags.Public | BindingFlags.Instance)!;
         }
 
         [PatchPostfix]
-        protected static void PatchPostfix(UIAnimatedToggleSpawner ____savagesButton, TMP_Text ____savageBlockMessage, CanvasGroup ____savageBlocker, PlayerModelView ____savageModelView)
+        protected static void PatchPostfix(MatchMakerSideSelectionScreen __instance)
         {
-            ____savagesButton.GameObject.SetActive(false);
-            ____savageModelView.GameObject.SetActive(false);
-            ____savageBlockMessage.gameObject.SetActive(true);
+            __instance._savagesButton.GameObject.SetActive(false);
+            __instance._savageModelView.GameObject.SetActive(false);
+            __instance._savageBlockMessage.gameObject.SetActive(true);
 
-            ____savageBlockMessage.SetText("Disabled Per Hardcore Rules");
-            ____savageBlocker.alpha = 0.3f;
+            __instance._savageBlockMessage.SetText("Disabled Per Hardcore Rules");
+            __instance._savageBlocker.alpha = 0.3f;
         }
     }
 }

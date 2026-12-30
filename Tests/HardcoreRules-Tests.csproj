@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -29,12 +29,17 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="NUnit3TestAdapter" Version="6.2.0" />
-    <PackageReference Include="SPTarkov.Common" Version="4.1.0" />
-    <PackageReference Include="SPTarkov.DI" Version="4.1.0" />
+    <PackageReference Include="SPTushonka.Common" Version="$(SPTPackageVersion)" />
+    <PackageReference Include="SPTushonka.DI" Version="$(SPTPackageVersion)" />
   </ItemGroup>
 
   <ItemGroup>
     <Using Include="NUnit.Framework" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="SPTInstallPath" Value="$(SPTInstallPath)" />
+    <Content Include="..\Shared\Config\*.json" Link="config\%(Filename)%(Extension)" CopyToOutputDirectory="Always" />
   </ItemGroup>
 
   <ItemGroup>
@@ -49,7 +54,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Client\HardcoreRules-Client.csproj" />
+    <ProjectReference Include="..\Client\HardcoreRules-Client.csproj" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\Server\HardcoreRules-Server.csproj" />
   </ItemGroup>
 

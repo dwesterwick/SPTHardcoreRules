@@ -74,7 +74,7 @@ namespace HardcoreRules.Utils
         {
             foreach (string failureMessage in GetAllFailureMessages())
             {
-                _loggingUtil.Error(failureMessage);
+                _loggingUtil.Warning(failureMessage);
             }
         }
 

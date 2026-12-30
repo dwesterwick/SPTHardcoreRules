@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using EFT.InventoryLogic;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using HardcoreRules.Helpers;
 using HardcoreRules.Models;
 
@@ -13,14 +13,14 @@ namespace HardcoreRules.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(Item).GetMethod(nameof(Item.CheckAction), BindingFlags.Public | BindingFlags.Instance);
+            return typeof(Item).GetMethod(nameof(Item.CheckAction), BindingFlags.Public | BindingFlags.Instance)!;
         }
 
         [PatchPrefix]
         public static bool PatchPrefix(ref Diz.LanguageExtensions.Option __result, Item __instance, ItemAddress location)
         {
             // Don't apply restrictions to Scavs because they don't have secure containers
-            if (CurrentRaidSettings.SelectedSide == EFT.ESideType.Savage)
+            if (CurrentRaidSettings.IsScavRaid)
             {
                 return true;
             }

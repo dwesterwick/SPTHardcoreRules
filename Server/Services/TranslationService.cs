@@ -8,7 +8,7 @@ using SPTarkov.Server.Core.Services.Locales;
 
 namespace HardcoreRules.Services
 {
-    [Injectable(TypePriority = OnLoadOrder.Preload + HardcoreRules_Server.LOAD_ORDER_OFFSET)]
+    [Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.Preload + HardcoreRules_Server.LOAD_ORDER_OFFSET)]
     public class TranslationService : AbstractService
     {
         private LocaleTable _localeTable;

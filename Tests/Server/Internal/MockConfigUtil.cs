@@ -10,45 +10,9 @@ namespace HardcoreRules.Server.Internal
 {
     internal class MockConfigUtil : ConfigUtil
     {
-        private string _configFileDirectory = null!;
-        protected override string ConfigFileDirectory
-        {
-            get
-            {
-                if (_configFileDirectory == null)
-                {
-                    _configFileDirectory = GetConfigFileDirectory();
-                }
-
-                return _configFileDirectory;
-            }
-        }
+        // The build copies the config files that ship with the mod here
+        protected override string ConfigFileDirectory => Path.Combine(AppContext.BaseDirectory, "config");
 
         public MockConfigUtil(ModHelper modHelper) : base(modHelper) { }
-
-        private string GetConfigFileDirectory()
-        {
-            string cd = Directory.GetCurrentDirectory();
-
-            string configDirectory = Path.Combine(cd, "config");
-            if (!Directory.Exists(configDirectory))
-            {
-                Directory.CreateDirectory(configDirectory);
-            }
-
-            string configFile = Path.Combine(configDirectory, "config.json");
-            if (!File.Exists(configFile))
-            {
-                string sourceConfigFile = Path.GetFullPath(Path.Combine(cd, "..\\..\\..\\..\\Shared\\Config\\config.json"));
-                if (!File.Exists(sourceConfigFile))
-                {
-                    throw new FileNotFoundException($"Cannot find {sourceConfigFile}");
-                }
-
-                File.Copy(sourceConfigFile, configFile);
-            }
-
-            return configDirectory;
-        }
     }
 }

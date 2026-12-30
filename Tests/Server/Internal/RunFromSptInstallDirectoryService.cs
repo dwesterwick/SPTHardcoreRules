@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -8,22 +9,7 @@ namespace HardcoreRules.Server.Internal
 {
     internal static class RunFromSptInstallDirectoryService
     {
-        // TO DO: Can this be read from build properties?
-        private const string RELATIVE_PATH_TO_SPT_INSTALL_DIRECTORY = "..\\..\\";
-
-        private static string _cd = null!;
-        private static string CurrentDirectory
-        {
-            get
-            {
-                if (_cd == null)
-                {
-                    _cd = Directory.GetCurrentDirectory();
-                }
-
-                return _cd;
-            }
-        }
+        private static string CurrentDirectory => AppContext.BaseDirectory;
 
         private static string _pathToSptInstallDirectory = null!;
         private static string PathToSptInstallDirectory
@@ -55,9 +41,23 @@ namespace HardcoreRules.Server.Internal
             return output;
         }
 
+        public static string GetSptRootDirectory()
+        {
+            string? sptInstallPath = typeof(RunFromSptInstallDirectoryService).Assembly
+                .GetCustomAttributes<AssemblyMetadataAttribute>()
+                .FirstOrDefault(attribute => attribute.Key == "SPTInstallPath")?.Value;
+
+            if (string.IsNullOrEmpty(sptInstallPath))
+            {
+                throw new InvalidOperationException("Set the SPT_INSTALL_PATH environment variable, or pass -p:SPTInstallPath=<folder>, to run the tests");
+            }
+
+            return Path.GetFullPath(sptInstallPath);
+        }
+
         public static string GetPathToSptInstallDirectory()
         {
-            string sptInstallPath = Path.GetFullPath(Path.Combine(CurrentDirectory, RELATIVE_PATH_TO_SPT_INSTALL_DIRECTORY, "..\\..\\..\\..\\SPT_Runtime"));
+            string sptInstallPath = Path.Combine(GetSptRootDirectory(), "SPT_Runtime");
             if (!Directory.Exists(sptInstallPath))
             {
                 throw new DirectoryNotFoundException($"Could not find directory {sptInstallPath}");

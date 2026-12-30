@@ -1,5 +1,4 @@
-﻿using HardcoreRules.Helpers;
-using HardcoreRules.Utils;
+﻿using HardcoreRules.Utils;
 using HardcoreRules.Utils.ModIntegrityTests;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
@@ -11,13 +10,11 @@ public class HardcoreRules_Server : IOnLoad
 {
     public const int LOAD_ORDER_OFFSET = 1;
 
-    private LoggingUtil _loggingUtil;
     private ConfigUtil _configUtil;
     private ModIntegrityTestingUtil _modIntegrityTestingUtil;
 
-    public HardcoreRules_Server(LoggingUtil loggingUtil, ConfigUtil configUtil, ModIntegrityTestingUtil modIntegrityTestingUtil)
+    public HardcoreRules_Server(ConfigUtil configUtil, ModIntegrityTestingUtil modIntegrityTestingUtil)
     {
-        _loggingUtil = loggingUtil;
         _configUtil = configUtil;
         _modIntegrityTestingUtil = modIntegrityTestingUtil;
     }
@@ -38,9 +35,7 @@ public class HardcoreRules_Server : IOnLoad
             return;
         }
 
+        // Don't disable the mod: a dedicated Fika server doesn't have the client files
         _modIntegrityTestingUtil.LogAllFailureMessages();
-        _loggingUtil.Error("Mod integrity check failed. Disabling mod.");
-
-        _configUtil.CurrentConfig.DisableMod();
     }
 }

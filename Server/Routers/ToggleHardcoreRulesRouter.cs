@@ -8,7 +8,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace HardcoreRules.Routers
 {
-    [Injectable]
+    [Injectable(InjectionType.Singleton)]
     internal class ToggleHardcoreRulesRouter : AbstractStaticRouter
     {
         private static readonly string[] _routeNames = ["ToggleHardcoreRules"];

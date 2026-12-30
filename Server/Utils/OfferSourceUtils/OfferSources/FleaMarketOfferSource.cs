@@ -4,6 +4,7 @@ using SPTarkov.Server.Core.Generators.Ragfair;
 using SPTarkov.Server.Core.Models.Common;
 using SPTarkov.Server.Core.Models.Spt.Config;
 using SPTarkov.Server.Core.Models.Spt.Tables;
+using SPTarkov.Server.Core.Models.Spt.Tables.Globals;
 
 namespace HardcoreRules.Utils.OfferSourceUtils.OfferSources
 {
@@ -15,7 +16,7 @@ namespace HardcoreRules.Utils.OfferSourceUtils.OfferSources
         private RagfairOfferGenerator _ragfairOfferGenerator;
 
         private ObjectCache<Dictionary<string, MinMax<int>>> _originalOfferItemCount = new();
-        private ObjectCache<IEnumerable<MaxActiveOfferCount>> _originalMaxActiveOfferCount = new();
+        private ObjectCache<List<RagFairActiveOfferCount>> _originalMaxActiveOfferCount = new();
 
         public FleaMarketOfferSource
         (
@@ -53,9 +54,10 @@ namespace HardcoreRules.Utils.OfferSourceUtils.OfferSources
                 limits.Max = 0;
             }
 
-            foreach (MaxActiveOfferCount offerCount in _globalTable.Configuration.RagFair.MaxActiveOfferCount)
+            foreach (RagFairActiveOfferCount offerCount in _globalTable.Configuration.RagFair.MaxActiveOfferCount)
             {
                 offerCount.Count = 0;
+                offerCount.CountForSpecialEditions = 0;
             }
         }
 

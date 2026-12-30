@@ -55,7 +55,7 @@ $configFileAbsolute = Join-Path $PSScriptRoot 'Config\config.json'
 $translationsFileAbsolute = Join-Path $PSScriptRoot 'Config\translations.json'
 $serverLibraryAbsolute = Join-Path $PSScriptRoot ('..\Server\bin\Release\{0}-Server\{0}-Server.dll' -f $modName)
 
-$clientLibraryAbsolute = Join-Path $PSScriptRoot ('..\Client\bin\Release\netstandard2.1\{0}-Client.dll' -f $modName)
+$clientLibraryAbsolute = Join-Path $PSScriptRoot ('..\Client\bin\Release\{0}-Client.dll' -f $modName)
 
 try
 {
@@ -82,6 +82,10 @@ $arguments = "a", "-t7z", $archiveName, $sourceFiles
 try
 {
     & $pathTo7z $arguments | Out-Null
+    if ($LASTEXITCODE -ne 0)
+    {
+        throw ('7-Zip failed with exit code {0}' -f $LASTEXITCODE)
+    }
 }
 catch
 {

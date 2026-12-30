@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using EFT.UI;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using TMPro;
 
 namespace HardcoreRules.Patches
@@ -15,19 +15,19 @@ namespace HardcoreRules.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return typeof(HealthTreatmentServiceView).GetMethod(nameof(HealthTreatmentServiceView.Show), BindingFlags.Public | BindingFlags.Instance);
+            return typeof(HealthTreatmentServiceView).GetMethod(nameof(HealthTreatmentServiceView.Show), BindingFlags.Public | BindingFlags.Instance)!;
         }
 
         [PatchPostfix]
-        protected static void PatchPostfix(DefaultUIButton ____applyButton, UpdatableToggle ____selectAllToggle, TextMeshProUGUI ____quickHealNote, TextMeshProUGUI ____costTotalField, TextMeshProUGUI ____cashInStashField)
+        protected static void PatchPostfix(HealthTreatmentServiceView __instance)
         {
-            ____applyButton.GameObject.SetActive(false);
-            ____selectAllToggle.gameObject.SetActive(false);
+            __instance._applyButton.GameObject.SetActive(false);
+            __instance._selectAllToggle.gameObject.SetActive(false);
 
-            ____quickHealNote.SetText("Post-raid healing disabled per Hardcore Rules");
+            __instance._quickHealNote.SetText("Post-raid healing disabled per Hardcore Rules");
 
-            ____costTotalField.fontSize = ____cashInStashField.fontSize;
-            ____costTotalField.SetText("N/A");
+            __instance._costTotalField.fontSize = __instance._cashInStashField.fontSize;
+            __instance._costTotalField.SetText("N/A");
         }
     }
 }

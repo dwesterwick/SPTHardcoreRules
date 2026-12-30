@@ -8,7 +8,7 @@ using SPTarkov.Server.Core.Models.Spt.Config;
 
 namespace HardcoreRules.Services
 {
-    [Injectable(TypePriority = OnLoadOrder.Preload + HardcoreRules_Server.LOAD_ORDER_OFFSET)]
+    [Injectable(InjectionType.Singleton, TypePriority = OnLoadOrder.Preload + HardcoreRules_Server.LOAD_ORDER_OFFSET)]
     internal class ToggleHardcoreRulesService : AbstractService
     {
         public static bool HardcoreRulesEnabled { get; private set; } = false;
@@ -21,6 +21,9 @@ namespace HardcoreRules.Services
         private FleaMarketOffersUtil _fleaMarketOffersUtil;
 
         private ObjectCache<double> _fleaMarketPlayerBarterOfferChance = new();
+
+        // With Fika, several players can connect at the same time
+        private readonly Lock _toggleLock = new();
 
         public ToggleHardcoreRulesService
         (
@@ -52,18 +55,21 @@ namespace HardcoreRules.Services
                 Logger.Warning("Not using a hardcore profile");
             }
 
-            if (enableHardcoreRules == HardcoreRulesEnabled)
+            lock (_toggleLock)
             {
-                return;
-            }
+                if (enableHardcoreRules == HardcoreRulesEnabled)
+                {
+                    return;
+                }
 
-            if (enableHardcoreRules)
-            {
-                EnableHardcoreRules();
-            }
-            else
-            {
-                DisableHardcoreRules();
+                if (enableHardcoreRules)
+                {
+                    EnableHardcoreRules();
+                }
+                else
+                {
+                    DisableHardcoreRules();
+                }
             }
         }
 

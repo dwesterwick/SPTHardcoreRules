@@ -37,7 +37,7 @@ namespace HardcoreRules.Utils.ModIntegrityTests
             bool result = File.Exists(pathToClientMod);
 
             Result = result;
-            FailureMessage = result ? null : $"Could not find client mod file, {pathToClientMod}. Without it, this mod will NOT work correctly.";
+            FailureMessage = result ? null : $"Could not find client mod file, {pathToClientMod}. This is normal on a dedicated server, but every player needs this file on their own PC.";
         }
     }
 }

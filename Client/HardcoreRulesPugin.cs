@@ -1,5 +1,5 @@
 ﻿using BepInEx;
-using Comfort.Common;
+using BepInEx.Unity.IL2CPP;
 using HardcoreRules.Helpers;
 using HardcoreRules.Utils;
 using System;
@@ -11,13 +11,14 @@ using System.Threading.Tasks;
 namespace HardcoreRules
 {
     [BepInPlugin(ModInfo.GUID, ModInfo.MODNAME, ModInfo.MOD_VERSION)]
-    internal class HardcoreRulesPugin : BaseUnityPlugin
+    [BepInDependency("com.sptushonka.core")]
+    public class HardcoreRulesPugin : BasePlugin
     {
-        protected void Awake()
+        public override void Load()
         {
-            Logger.LogInfo("Loading HardcoreRulesPlugin...");
+            Log.LogInfo("Loading HardcoreRulesPlugin...");
 
-            Singleton<LoggingUtil>.Create(new LoggingUtil(Logger));
+            LoggingUtil.Instance = new LoggingUtil(Log);
 
             if (ConfigUtil.UsingHardcoreProfile)
             {
@@ -25,10 +26,10 @@ namespace HardcoreRules
             }
             else
             {
-                Singleton<LoggingUtil>.Instance.LogWarning("Loading HardcoreRulesPlugin...not using a hardcore profile");
+                LoggingUtil.Instance.LogWarning("Loading HardcoreRulesPlugin...not using a hardcore profile");
             }
 
-            Singleton<LoggingUtil>.Instance.LogInfo("Loading HardcoreRulesPlugin...done.");
+            LoggingUtil.Instance.LogInfo("Loading HardcoreRulesPlugin...done.");
         }
 
         private void enablePatches()
@@ -37,16 +38,11 @@ namespace HardcoreRules
 
             if (!ConfigUtil.CurrentConfig.IsModEnabled())
             {
-                Singleton<LoggingUtil>.Instance.LogWarning("Loading HardcoreRulesPlugin...using a hardcore profile but mod is disabled");
+                LoggingUtil.Instance.LogWarning("Loading HardcoreRulesPlugin...using a hardcore profile but mod is disabled");
                 return;
             }
 
-            Singleton<LoggingUtil>.Instance.LogInfo("Loading HardcoreRulesPlugin...enabling patches...");
-
-            new Patches.GameStartedPatch().Enable();
-            new Patches.GameWorldOnDestroyPatch().Enable();
-            new Patches.UpdateSideSelectionPatch().Enable();
-            new Patches.ShowScreenPatch().Enable();
+            LoggingUtil.Instance.LogInfo("Loading HardcoreRulesPlugin...enabling patches...");
 
             if (ConfigUtil.CurrentConfig.Services.DisableScavRaids)
             {
@@ -56,8 +52,8 @@ namespace HardcoreRules
             if (ConfigUtil.CurrentConfig.Services.DisableInsurance)
             {
                 new Patches.InsuranceScreenPatch().Enable();
-                new Patches.DisableInsuranceForItemPatch().Enable();
                 new Patches.DisableInsuranceForItemClassPatch().Enable();
+                new Patches.RemoveInsureOptionPatch().Enable();
             }
 
             if (ConfigUtil.CurrentConfig.Services.DisableTraderRepairs)

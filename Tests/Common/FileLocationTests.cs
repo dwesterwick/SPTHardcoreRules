@@ -1,22 +1,13 @@
-﻿namespace HardcoreRules.Common;
+﻿using HardcoreRules.Server.Internal;
+
+namespace HardcoreRules.Common;
 
 internal class FileLocationTests
 {
-    private ModMetadata modMetadata;
-
-    [SetUp]
-    public void Setup()
-    {
-        modMetadata = new ModMetadata();
-    }
-
     [Test]
-    public void EnsureEftExecutableExists()
+    public void EnsureSptServerExists()
     {
-        string cd = Directory.GetCurrentDirectory();
-        string pathToSptServerExecutable = Path.Combine(cd, modMetadata.RelativePathToSptInstall, "../../../../EscapeFromTarkov.exe");
-
-        bool executableExists = File.Exists(pathToSptServerExecutable);
-        Assert.IsTrue(executableExists);
+        string pathToSptServer = Path.Combine(RunFromSptInstallDirectoryService.GetPathToSptInstallDirectory(), "SPT.Server.dll");
+        Assert.IsTrue(File.Exists(pathToSptServer), $"Could not find {pathToSptServer}");
     }
 }

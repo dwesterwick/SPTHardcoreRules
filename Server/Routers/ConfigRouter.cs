@@ -6,7 +6,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace HardcoreRules.Routers
 {
-    [Injectable]
+    [Injectable(InjectionType.Singleton)]
     internal class ConfigRouter : AbstractStaticRouter
     {
         private static readonly string[] _routeNames = [ "GetConfig" ];

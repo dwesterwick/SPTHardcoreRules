@@ -11,7 +11,7 @@ using SPTarkov.Server.Core.Utils;
 
 namespace HardcoreRules.Routers
 {
-    [Injectable]
+    [Injectable(InjectionType.Singleton)]
     internal class RefreshRagfairRouter : AbstractTypedStaticRouter<SearchRequestData>
     {
         private static readonly string[] _routeNames = ["/client/ragfair/find"];

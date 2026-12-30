@@ -5,7 +5,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using EFT.UI.Insurance;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace HardcoreRules.Patches
 {
@@ -18,7 +18,7 @@ namespace HardcoreRules.Patches
                 BindingFlags.Public | BindingFlags.Instance,
                 null,
                 new Type[] { typeof(InsuredItem) },
-                null);
+                null)!;
         }
 
         [PatchPrefix]

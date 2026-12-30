@@ -2,7 +2,8 @@
 using EFT.UI;
 using HardcoreRules.Helpers;
 using HardcoreRules.Utils;
-using SPT.Reflection.Patching;
+using SPTushonka.Common.Http;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,8 +19,7 @@ namespace HardcoreRules.Patches
 
         protected override MethodBase GetTargetMethod()
         {
-            // Same as SPT method to display plugin errors
-            return typeof(MenuScreen).GetMethods().First(m => m.Name == nameof(MenuScreen.Show));
+            return typeof(MenuScreen).GetMethods().First(m => m.Name == nameof(MenuScreen.Show) && m.GetParameters().Length > 1);
         }
 
         [PatchPostfix]
@@ -30,7 +30,7 @@ namespace HardcoreRules.Patches
                 string profileWarningMessage = "Using a hardcore profile but Hardcore Rules is disabled";
 
                 NotificationManager.DisplayWarningNotification(profileWarningMessage, EFT.Communications.ENotificationDurationType.Long);
-                SPT.Common.Utils.ServerLog.Warn(ModInfo.MODNAME, profileWarningMessage);
+                ServerLog.Log(ModInfo.MODNAME, profileWarningMessage, ServerLog.Warning);
 
                 _displayedProfileWarning = true;
             }
